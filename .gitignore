@@ -1,0 +1,44 @@
+# Root Level .gitignore for Task Manager Project
+
+# Word Documents (PRD/TRD - these are documentation, keep them)
+# But if you want to ignore them, uncomment:
+# *.docx
+# *.doc
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Each subfolder (Backend, Task-Frontend) has its own .gitignore
+# This is just for root-level files
+
+# Private Documentation
+private_docs/
+.agent/
+.claude/
+.gemini/
+.cursor/
+.github/
+.vscode/
