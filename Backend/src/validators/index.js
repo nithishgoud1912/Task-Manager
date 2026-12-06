@@ -164,7 +164,15 @@ const changeRoleValidator = [
     .withMessage("Must provide a valid new role"),
 ];
 
+const taskAssignmentValidator = [
+  body("assignedTo").optional().isArray().withMessage("Assigned users must be an array"),
+  body("assignedTo.*").isMongoId().withMessage("Invalid assigned user ID"),
+];
+
 const createTaskValidator = [
+  ...taskAssignmentValidator,
+  body("status").optional().isIn(["pending", "in-progress", "completed"]),
+  body("priority").optional().isIn(["low", "medium", "high"]),
   body("title").trim().notEmpty().withMessage("Title is required"),
   body("description").trim().notEmpty().withMessage("Description is required"),
   body("dueDate")
@@ -181,6 +189,8 @@ const createTaskValidator = [
 ];
 
 const updateTaskValidator = [
+  ...taskAssignmentValidator,
+  body("dueDate").optional().isISO8601({ strict: true }).withMessage("Invalid due date"),
   param("taskId").isMongoId().withMessage("Invalid Task ID"),
   body("title").optional().trim().notEmpty(),
   body("description").optional().trim().notEmpty(),

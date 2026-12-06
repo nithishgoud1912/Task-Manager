@@ -4,8 +4,7 @@ import { Task } from "../models/task.models.js";
 import ApiResponse from "../utils/api-response.js";
 import { asyncHandler } from "../utils/async-handler.js";
 import ApiError from "../utils/api-error.js";
-import mongoose from "mongoose";
-import { UserRolesEnum, AvailableUserRole } from "../utils/constants.js";
+import { updateTaskFields } from "../utils/update-task-fields.js";
 
 const createTask = asyncHandler(async (req, res) => {
   const { title, description, status, priority, dueDate, assignedTo } =
@@ -67,8 +66,7 @@ const createTask = asyncHandler(async (req, res) => {
 });
 
 const updateTask = asyncHandler(async (req, res) => {
-  const { title, description, status, priority, dueDate, assignedTo } =
-    req.body;
+  const { assignedTo } = req.body;
   const task = req.task;
 
   if (assignedTo && assignedTo.length > 0) {
@@ -78,14 +76,9 @@ const updateTask = asyncHandler(async (req, res) => {
     if (!isValid) {
       throw new ApiError(400, "Assigned users must be project members");
     }
-    task.assignedTo = assignedTo;
   }
 
-  if (title) task.title = title;
-  if (description) task.description = description;
-  if (status) task.status = status;
-  if (priority) task.priority = priority;
-  if (dueDate) task.dueDate = dueDate;
+  updateTaskFields(task, req.body);
 
   await task.save();
 
